@@ -9,7 +9,7 @@ This library provides a .NET distributed cache that has two excellent features
 
 The downsides are:
 
-- It’s slower than database caches when adding a new cache value. For instance, to Set a cache value to an existing 100 cache values takes ~1.5 ms., while a database would normally execute a Set in less than one millisecond. And it gets worse as the cache gets bigger - see the [Performance Figures](https://github.com/JonPSmith/Net.DistributedFileStoreCache#performance-figures) in the [README file](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/README.md) for the detailed.  
+- It’s slower than database caches when adding a new cache value. For instance, to Set a cache value to an existing 100 cache values takes ~1.5 ms., while a database would normally execute a Set in less than one millisecond. And it gets worse as the cache gets bigger - see the [Performance Figures](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/README.md#performance-figures) in the [README file](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/README.md) for the detailed.  
 - It doesn't doesn’t implement the IDistributedCache’s [SlidingExpiration](https://stackoverflow.com/questions/13637856/net-caching-how-does-sliding-expiration-work) feature, because that would make the read performance slow. But it does support the two AbsoluteExpiration versions.
 
 ## The four distributed cache versions
