@@ -5,7 +5,7 @@
 #### Common Parts
 
 * [[Registering FileStore Cache]]
-   * [[Tips on cache size making the cache small]]
+   * [[Tips on making your cache small]]
 * [[Using String version]]
 * [[Using Class version]]
 * [[Using Bytes versions]]
