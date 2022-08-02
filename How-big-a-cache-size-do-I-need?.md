@@ -2,7 +2,7 @@ There is a maximum size defined in the FileStore cache options and if adding a n
 
 Topics:
 
-- [Why is there a maximum size?](#Why is there a maximum size?)
+- [Why is there a maximum size?](#Why-is-there-a-maximum-size)
 
 
 ## Why is there a maximum size?
@@ -11,6 +11,23 @@ The FileStore cache create temporary a `byte[]` buffer to read in the informatio
 
 _NOTE: I did try using streaming, but that only works for async calls so I dismiss that approach._ 
 
-## What is 
+## How can I make the json smaller?
 
-So, by default the `MaxBytesInJsonCacheFile` property in the FileStore cache options is set to 10_000 bytes. In my
+- If you are using the `String` version and using Ascii characters, then its already at the smallest versions.
+- If you are using the `byte[]` versions, then a character that `Encoding.UTF8.GetBytes` doesn't turn into an Ascii, then each byte will take up 6 bytes. So `Set("test", new byte[] { 1, 2, 3 }, null)` would become `{"test":"\u0001\u0002\u0003"}}`. There isn't anything you can do about that.
+
+The ones you can improve are: 
+
+- When using the `String` version and your key or value include Unicode characters. By default a Unicode would take up 6 bytes
+- When using the `Class` version the characters like {, etc. 
+ 
+
+## What maximum size do I need?
+
+The first thing to say is that the default the `MaxBytesInJsonCacheFile` property in the FileStore cache options is set to 10_000 bytes, and that works with performance test with 1,000 cache values, but wasn't enough for 10,000 cache values. So that that's a good start. 
+
+
+
+
+
+
