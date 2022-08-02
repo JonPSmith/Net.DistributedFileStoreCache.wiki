@@ -1,14 +1,10 @@
-You know that the bigger the cache is the slower it takes to update the cache. If your is only going to have small number of cache entries (say 100) and your cache values are small (say 20 ASCII characters), then you don't need to read this. But if you use byte[] versions, Unicode characters, or the FileStore `Class` version then its worth skimmming this article. 
+You know that the bigger the cache is the slower it takes to update the cache. If your is only going to have small number of cache entries and your cache values are small , then you don't need to read this. The default cache size is 10,000 bytes, and that size works with performance test with 1,000 cache values, but wasn't enough for 10,000 cache values. So that that's a good start. 
+
+But if you use byte[] versions, Unicode characters, or the FileStore `Class` version then its worth skimming this article. 
 
 Topics:
 
 - [Why is there a maximum size?](#Why-is-there-a-maximum-size)
-
-
-There is a maximum size defined in the FileStore cache options and if adding a new cache entry that takes it over that maximum size, then that new entry won't be added. This is the approach used by distributed caches that have a maximum size, but does mean you might loose some important data so you need to know what to do. This document gives you information on how to work out the maximum size, and more especially ways to reduce the size of a cache entry.
-
-
-
 
 ## Why is there a maximum size?
 
@@ -31,9 +27,9 @@ The ones you can improve are:
 - When using the `Class` version the characters like {, etc. 
  
 
-## What maximum size do I need?
+## How do I work out to the correct maximum size?
 
-The first thing to say is that the default the `MaxBytesInJsonCacheFile` property in the FileStore cache options is set to 10_000 bytes, and that works with performance test with 1,000 cache values, but wasn't enough for 10,000 cache values. So that that's a good start. 
+
 
 
 
