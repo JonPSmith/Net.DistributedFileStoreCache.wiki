@@ -4,7 +4,7 @@ This library provides a .NET distributed cache that has two excellent features
 
 - It can get cache values blistering fast – 
    - It only takes ~25 ns. to Get one entry in a cache containing 10,000 entries.
-   - It has methods called `GetAllKeyValues` \ `GetAllKeyValues` that return a dictionary with ALL 10,000 entries cache values in 85 ns. 
+   - It has methods called `GetAllKeyValues` \ `GetAllKeyValues` that return a dictionary with ALL 10,000 entries cache values in ~85 ns. 
 - It uses a json file as the shared resource which makes it really easy to setup, and you don't need to setup / pay for a database for your cache.
 
 The downsides are:
@@ -18,7 +18,7 @@ The FileStore cache library has four versions of the code, with the big differen
 
 | Version name | Value type | Description |
 | -- | -- | -- |
-| `String` | string | Because the cache entries are stored in a json file a value of string is the primary version |
+| `String` | string | Because the cache entries are stored in a json file a value of string is the this version runs everything |
 | `Class` | string + class | This adds the ability to store complex data by serializing a class. This also has all the `String` version |
 | `Bytes` | byte[] | This provides all the features in the `String` version, but with a value of byte[] |
 | IDistributedCache | byte[] | This takes the `Bytes` version and register it against the `IDistributedCache` interface | 
