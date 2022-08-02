@@ -7,13 +7,25 @@ builder.Services.AddDistributedFileStoreCache (options =>
     }, builder.Environment);
 ```
 
-_NOTE: If you aren't using ASP.NET Core, then see the alternative way to register at the end of this article._
+The register above will
 
-## Possible extra options
+- Register the `String` version to the interface [`IDistributedFileStoreCacheString`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Net.DistributedFileStoreCache/IDistributedFileStoreCacheString.cs)
+- It will create a json cache name by using your `IHostEnvironment.EnvironmentName` for the second part of the filename, e.g. it would be "FileStoreCacheFile.Development.json" if your `IHostEnvironment.EnvironmentName` was "Development"
+- It will set the options's `PathToCacheFileDirectory` property to the value in the `IHostEnvironment.ContentRootPath`.
+- If no json cache file that matches the name / directory is found it create that file (within a file lock) with an empty cache. _NOTE: The FileStore will throw an exception if a json cache file is missing._
 
-The [`DistributedFileStoreCacheOptions`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Net.DistributedFileStoreCache/DistributedFileStoreCacheOptions.cs) has many options, most of which you don't need to change but might be handy in certain situations. All the [`DistributedFileStoreCacheOptions`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Net.DistributedFileStoreCache/DistributedFileStoreCacheOptions.cs) properties have comments so I only detail the options that you might need.
+If you want to register the FileStore cache in a non-ASP.NET Core application (superficially, a application that does not have a `IHostEnvironment`) then you need to to set the `SecondPartOfCacheFileName` to a suitable environment and the `PathToCacheFileDirectory` to the file directory where all instances can access. The code below shows the registering on a non-ASP.NET Core application which produces the same result as the ASP.NET Core application registration above 
 
-### `WhichVersion`: default `String`
+```c#
+Services.AddDistributedFileStoreCache (options =>
+    {
+        options.WhichInterface = String;
+        options.SecondPartOfCacheFileName = "Development"
+        options.PathToCacheFileDirectory = AppDomain.CurrentDomain.BaseDirectory
+    });
+```
+
+## Option's `WhichVersion`: default `String`
 
 This defined what type of FileStore cache service you want to register, as shown in the code at the start of the page. There are four versions and each register an interface.  
 
@@ -26,6 +38,7 @@ _NOTE: See the [Home page](https://github.com/JonPSmith/Net.DistributedFileStore
 | `Bytes` | byte[] | `IDistributedFileStoreCacheBytes` |
 | IDistributedCache | byte[] | `IDistributedCache` | 
 
-### `MaxBytesInJsonCacheFile`: default 10,000
+ 
+## Possible extra options
 
-This sets the maximum size of the json cache file and the internal buffer in the code. **Any attempt to add another cache value that makes the file goes over `MaxBytesInJsonCacheFile` level will be lost!** This is the 
+The [`DistributedFileStoreCacheOptions`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Net.DistributedFileStoreCache/DistributedFileStoreCacheOptions.cs) has many options, most of which you don't need to change but might be handy in certain situations. All the [`DistributedFileStoreCacheOptions`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Net.DistributedFileStoreCache/DistributedFileStoreCacheOptions.cs) properties have comments so I only detail the options that you might need.
