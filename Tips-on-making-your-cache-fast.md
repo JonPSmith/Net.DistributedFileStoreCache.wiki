@@ -91,5 +91,5 @@ builder.Services.AddDistributedFileStoreCache (options =>
 
 This method doesn't work for the `Class` version as its difficult to work out how big the classes are. You can always set the `MaxBytesInJsonCacheFile` property directly in such cases.
 
-
+_NOTE: Don't worry about having the `MaxBytesInJsonCacheFile` bigger than you need because that doesn't really effect the performance times - its the time to read and write the contents of the json cache file that takes all the time._
 
