@@ -1,6 +1,6 @@
-You know that the bigger the cache is the slower it takes to update the cache. If your is only going to have small number of cache entries and your cache values are small , then you don't need to read this. The default cache size is 10,000 bytes, and that size worked in my performance test with 1,000 cache values, but wasn't big enough for 10,000 cache values. So that that's a good start. 
+You know that the bigger the FileStore cache is the slower it takes to update its json cache file. If your usages only a small  number of cache entries (say < 500 but it depends how big each cache entry is) and the default size of the cache will work and the write to the cache will be fairly fast - see [Performance Figures](https://github.com/JonPSmith/Net.DistributedFileStoreCache#performance-figures) in the README file. In that case you don't need to read the rest of this document.
 
-But if you use byte[] versions, Unicode characters, or the FileStore `Class` version then its worth skimming this article. 
+But if you use byte[] versions, Unicode characters, or want to get best write performance its worth skimming the topics in this article. 
 
 Topics:
 
