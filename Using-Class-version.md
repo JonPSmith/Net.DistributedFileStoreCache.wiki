@@ -18,7 +18,7 @@ T? GetClass<T>(string key) where T : class, new()
 
 OTHER NOTES on the `Class` FileStore cache version
 - It also includes all the `String` version methods as well.
-- It has the `UnsafeRelaxedJsonEscaping` json encode by default, because it makes the json string smaller - see [`Class` version has UnsafeRelaxedJsonEscaping](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#class-version---already-has-unsaferelaxedjsonescaping) in the [[Tips on making your cache small]] document. 
+- It has the `UnsafeRelaxedJsonEscaping` json encode by default, because it makes the json string smaller - see [this section](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#class-version---already-has-unsaferelaxedjsonescaping) of the [[Tips on making your cache small]] document. 
 
 ## Example of using the FileStore cache `Class` version
 
