@@ -67,7 +67,7 @@ You can directly set the FileStore cache option's `MaxBytesInJsonCacheFile` para
 /// If you want to set the maximum bytes that the cache can hold then you can use this calculation
 /// </summary>
 /// <param name="maxEntries">The maximum number of cache entries you want to add to the cache</param>
-/// <param name="maxKeyLength">The maximum size of the key string. ASSUMES ASCII characters</param>
+/// <param name="maxKeyLength">The maximum size of the key string. ASSUMES ASCII characters - increase if Unicode</param>
 /// <param name="maxValueLength">The maximum size of the value string</param>
 /// <param name="charSize">Optional:
 /// If ascii = 1, if unicode and not using UnsafeRelaxedJsonEscaping then 6, 
