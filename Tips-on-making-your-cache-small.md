@@ -6,7 +6,7 @@ Topics:
 
 - [Why is there a maximum size?](#Why-is-there-a-maximum-size)
 - [Things that make the json bigger](#Things-that-make-the-json-bigger)
-   - [Unicode strings - use json `UnsafeRelaxedJsonEscaping`](#Unicode-strings-use-json-UnsafeRelaxedJsonEscaping)
+   - [Unicode strings - use json `UnsafeRelaxedJsonEscaping`](##Unicode-strings-use-json-UnsafeRelaxedJsonEscaping)
    - [`Class` version - already has `UnsafeRelaxedJsonEscaping`](#Class-version-already-has-UnsafeRelaxedJsonEscaping)
    - [ Binary data containing non-character values can be BIG](#Binary-data-containing-non-character-values-can-be-BIG)
 - [A method to help you set correct cache size](#A-method-to-help-you-set-correct-cache-size)
