@@ -31,7 +31,7 @@ When you register the FileStore cache the interface that you should use depends 
 
 | Version | interface |
 | --- | ---- |
-| `Bytes` | `IDistributedFileStoreCacheBytes`, which inherits the `IDistributedCache` interface |
+| `Bytes` | `IDistributedFileStoreCacheBytes` |
 | `IDistributedCache` | `IDistributedCache` |
 
-As I expect users of either of these versions will be aware of the `IDistributedCache`, and the extra FileStore cache methods have been described in the [[Using String version]] documentation.
+As I expect users that want to use either of these versions will already be aware of the `IDistributedCache`, and the extra FileStore cache methods have been described in the [[Using String version]] documentation.
