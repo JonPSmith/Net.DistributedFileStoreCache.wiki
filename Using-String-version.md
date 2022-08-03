@@ -69,4 +69,9 @@ public class HomeController : Controller
 }
 ```
 
-## Set with 
+## Set with `DistributedCacheEntryOptions options` parameter
+
+The Set/SetAsync has an optional parameter called `options` of type [`DistributedCacheEntryOptions`](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.distributed.distributedcacheentryoptions) that allows you set up an expiration time for the cache entry. This means the cache entry will be removed once the expiration time is older than the current time defined by `DateTime.UtcNow`.
+
+The `DistributedCacheEntryOptions` has three properties, two to form a absolute expiration time and one to set up what is called a sliding expiration. The FileStore cache library supports the two absolute expiration properties, but doesn't support the SlidingExpiration approach to  expiration (i.e. it throws a `NotImplementedException` if the `SlidingExpiration` isn't null). That's because it would produce a very poor read performance.
+
