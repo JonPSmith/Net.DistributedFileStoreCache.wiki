@@ -78,7 +78,7 @@ public void SetMaxBytesByCalculation(int maxEntries, int maxKeyLength, int maxVa
      int charSize = 1, int percentWithTimeout = 0)
 ```
 
-And you would this method when 
+And you would this method when you register the FileStore cache, as shown below:
 
 ```c#
 builder.Services.AddDistributedFileStoreCache (options =>
@@ -89,7 +89,7 @@ builder.Services.AddDistributedFileStoreCache (options =>
     }, builder.Environment);
 ```
 
-
+This method doesn't work for the `Class` version as its difficult to work out how big the classes are. You can always set the `MaxBytesInJsonCacheFile` property directly in such cases.
 
 
 
