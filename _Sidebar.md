@@ -2,8 +2,9 @@
 
 * Intro to FileStore cache - coming soon
 
-#### Common Parts
+#### Documentation
 
+* [[Home]]
 * [[Registering FileStore Cache]]
    * [[Tips on making your cache fast]]
 * [[Using String version]]
