@@ -5,6 +5,11 @@ But if you use byte[] versions, Unicode characters, or the FileStore `Class` ver
 Topics:
 
 - [Why is there a maximum size?](#Why-is-there-a-maximum-size)
+- [Things that make the json bigger](#Things-that-make-the-json-bigger)
+   - [Unicode strings - use json `UnsafeRelaxedJsonEscaping`](#Unicode-strings-use-json-UnsafeRelaxedJsonEscaping)
+   - [`Class` version - already has `UnsafeRelaxedJsonEscaping`](#Class-version-already-has-UnsafeRelaxedJsonEscaping)
+   - [ Binary data containing non-character values can be BIG](#Binary-data-containing-non-character-values-can-be-BIG)
+- [A method to help you set correct cache size](#A-method-to-help-you-set-correct-cache-size)
 
 ## Why is there a maximum size?
 
@@ -12,25 +17,77 @@ The FileStore cache creates temporary a `byte[]` buffer to read in the informati
 
 So the FileStore cache options includes a `MaxBytesInJsonCacheFile` parameter in the FileStore options, with a default value of 10,000. This sets the maximum size of the json cache file and the internal buffer in the code. **Any attempt to add another cache value that makes the file goes over `MaxBytesInJsonCacheFile` level will be lost!**, which is the normal way that cache sizes are applied.
 
-_NOTE: I did try using streaming which doesn't need a buffer, but that only works for async calls. That could cause problems between the different sync and async approaches (and it wasn't any quicker) so I took it out._ 
+_NOTE: I did try using streaming which doesn't need a buffer, but that only works for async calls. That could cause problems between the different sync and async approaches (and streaming wasn't any quicker) so I took it out._ 
 
-## How can I make the json smaller?
+## Things that make the json bigger
 
-It turns out ??????????????????????????????????????????????????
+If you are using the `String` version and using ASCII characters, then its already at the smallest versions. But below I describe a number of issues that will make the json bigger and provide suggestions to get round most, but not all issues.  
 
-- If you are using the `String` version and using ASCII characters, then its already at the smallest versions.
-- If you are using the `byte[]` versions, then a character that `Encoding.UTF8.GetBytes` doesn't turn into an Ascii, then each byte will take up 6 bytes. So `Set("test", new byte[] { 1, 2, 3 }, null)` would become `{"test":"\u0001\u0002\u0003"}}`. There isn't anything you can do about that.
+### Unicode strings - use json `UnsafeRelaxedJsonEscaping` 
 
-The ones you can improve are: 
+If you use Unicode characters, then by default they will be converted by the `System.Text.Json` serializer will turn Unicode characters into a number constant, e.g. "\u05D1"  which takes 6 ASCII characters. But you can tell the json serializer to keep the Unicode characters as a character, which will take up two bytes, e.g. "\u05D1" becomes "ם" (hebrew). You can do this by setting the FileStore cache `JsonSerializerForCacheFile` option to pass through Unicode characters, as shown in the code below
 
-- When using the `String` version and your key or value include Unicode characters. By default a Unicode would take up 6 bytes
-- When using the `Class` version the characters like {, etc. 
- 
+```c#
+builder.Services.AddDistributedFileStoreCache (options =>
+    {
+        options.WhichInterface = String;
+        options.JsonSerializerForCacheFile = new JsonSerializerOptions 
+             { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    }, builder.Environment);
+```
 
-## How do I work out to the correct maximum size?
+_NOTE: The FileStore cache version `Class` already has the `UnsafeRelaxedJsonEscaping` applied as it makes the inner json smaller. See the next section._
 
+### `Class` version - already has `UnsafeRelaxedJsonEscaping`
 
+The FileStore cache version `Class` adds extra methods that lets you save complex data in a class. It does this by using the json serializer to turn the class, which is serialized again to go into the cache. By default the characters such as {:, are stored as a number constant, e.g. "\u0022". The result is something like this:
 
+```json
+"{\u0022MyClass1\u0022:{\u0022MyInt\u0022:1,\u0022MyString\u0022:\u0022Hello\u0022},\u0022MyInt\u0022:3}"
+```
+
+So, if you choose the `Class` version those number constants are removed and replaced with the ASCII character (see below), which reduces the size of the json.   
+
+```json
+"{\"MyClass1\":{\"MyInt\":1,\"MyString\":\"Hello\"},\"MyInt\":3}"
+```
+
+Also, the `UnsafeRelaxedJsonEscaping` is applied to the serialization of your clases so that any Unicode in the class is also shortened.
+
+### Binary data containing non-character values can be BIG
+
+All the data passes thought the `Encoding.UTF8.GetBytes` and `Encoding.UTF8.GetString` and the UTF8 encoder turns some values to a character constant, which takes up 6 bytes instead of one byte  
+
+## A method to help you set correct cache size
+
+You can directly set the FileStore cache option's `MaxBytesInJsonCacheFile` parameter to a value, there is a method called `SetMaxBytesByCalculation` that can help you. This is helpful, but you do need to understand each parameters and whether the json `UnsafeRelaxedJsonEscaping` is applied. Below is the 
+
+```c#
+/// <summary>
+/// If you want to set the maximum bytes that the cache can hold then you can use this calculation
+/// </summary>
+/// <param name="maxEntries">The maximum number of cache entries you want to add to the cache</param>
+/// <param name="maxKeyLength">The maximum size of the key string. ASSUMES ASCII characters</param>
+/// <param name="maxValueLength">The maximum size of the value string</param>
+/// <param name="charSize">Optional:
+/// If ascii = 1, if unicode and not using UnsafeRelaxedJsonEscaping then 6, 
+/// if unicode with UnsafeRelaxedJsonEscaping then 2,
+/// if not UTF8 character the 6</param>
+/// <param name="percentWithTimeout">Optional: the percent (between 0 and 100) of the entries will have a timeout</param>
+public void SetMaxBytesByCalculation(int maxEntries, int maxKeyLength, int maxValueLength, 
+     int charSize = 1, int percentWithTimeout = 0)
+```
+
+And you would this method when 
+
+```c#
+builder.Services.AddDistributedFileStoreCache (options =>
+    {
+        options.WhichInterface = String;
+        //set size for up to 100 cache values only using ASCII characters, and not using any timeouts 
+        options.SetMaxBytesByCalculation(100, 15, 25, 1);
+    }, builder.Environment);
+```
 
 
 
