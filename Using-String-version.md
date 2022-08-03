@@ -27,7 +27,7 @@ _NOTE: That the `String` FileStore cache version doesn't contain the Refresh / R
 
 ## Example of using the FileStore cache `String` version 
 
-Once you have registered the FileStore cache (see [[[Registering FileStore Cache]]) setting the `WhichVersion` to `FileStoreCacheVersions.String` then the `String` service is registered against the `IDistributedFileStoreCacheString` interface as a singleton. This example shows two methods from `String` FileStore distributed cache.
+Once you have registered the FileStore cache (see [[Registering FileStore Cache]]) setting the `WhichVersion` to `FileStoreCacheVersions.String` then the `String` service is registered against the `IDistributedFileStoreCacheString` interface as a singleton. This example shows two methods from `String` FileStore distributed cache.
 
 ```c#
 public class HomeController : Controller
