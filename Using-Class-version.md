@@ -24,6 +24,8 @@ OTHER NOTES on the `Class` FileStore cache version
 
 ## Example of using the FileStore cache `Class` version
 
+Once you have registered the FileStore cache (see [[Registering FileStore Cache]]) setting the `WhichVersion` to `FileStoreCacheVersions.Class` then the `Class` service is registered against the `IDistributedFileStoreCacheClass` interface as a singleton. 
+
 For this example (taken from my [Unit Tests](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Test/UnitTests/TestDistributedFileStoreCacheClass.cs) shows how you might use these methods. The examples will use the following class
 
 ```c#
@@ -33,6 +35,23 @@ public class JsonClass1
     public string MyString { get; set; }
 }
 ```
+
+And the `_fsCache` is set via .NET's dependency injection, as shown below:
+
+```c#
+private readonly IDistributedOptionsCacheString _fsCache;
+
+public HomeController(IDistributedOptionsCacheString fsCache)
+{
+        _fsCache = fsCache;
+} 
+
+// rest of the controller left out
+```
+
+
+
+
 
 ### SetClass example
 
@@ -53,7 +72,7 @@ This would set the string on the cache with key "test" would look like this in t
 var jsonClass1 = _fsCache.GetClass<JsonClass1>("test");
 ```
 
-Note in this case you have to define the type of the class you want the json to deserialized to.
+Note in this case you have to define the type of the class you want the json to deserialized to. As mentioned already, its up to you to use the same class type as the `SetClass` / `SetClassAsync` used.
 
 ### GetClassFromString example
 
