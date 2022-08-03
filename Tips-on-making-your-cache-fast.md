@@ -1,11 +1,11 @@
-You know that the bigger the FileStore cache is the slower it takes to update its json cache file. If your usages only a small  number of cache entries (say < 500 but it depends how big each cache entry is) and the default size of the cache will work and the write to the cache will be fairly fast - see [Performance Figures](https://github.com/JonPSmith/Net.DistributedFileStoreCache#performance-figures) in the README file. In that case you don't need to read the rest of this document.
+You know that the bigger the FileStore cache is the slower it takes to update its json cache file. If your usages only a small  number of cache entries (say < 500 with key+value less than 50 ASCII chars) then a) the default max size of the cache will be fine, and b) any writes (e.g. `Set`, `Remove`) to the cache will be fairly fast - see [Performance Figures](https://github.com/JonPSmith/Net.DistributedFileStoreCache#performance-figures) in the README file. In that case you don't need to read the rest of this document.
 
-But if you use byte[] versions, Unicode characters, or want to get best write performance its worth skimming the topics in this article. 
+But if you use  Unicode characters, byte[] versions, or want to get best write performance its worth skimming the topics in this article. 
 
 Topics:
 
 - [Why is there a maximum size?](#Why-is-there-a-maximum-size)
-- [Things that make the json bigger](#Things-that-make-the-json-bigger)
+- [Things that make the cache bigger/slower](#Things-that-make-the-cache-bigger-slower)
    - [Unicode strings - use json `UnsafeRelaxedJsonEscaping`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#unicode-strings---use-json-unsaferelaxedjsonescaping)
    - [`Class` version - already has `UnsafeRelaxedJsonEscaping`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#class-version---already-has-unsaferelaxedjsonescaping)
    - [ Binary data containing non-character values can be BIG](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#binary-data-containing-non-character-values-can-be-big)
@@ -19,13 +19,13 @@ So the FileStore cache options includes a `MaxBytesInJsonCacheFile` parameter in
 
 _NOTE: I did try using streaming which doesn't need a buffer, but that only works for async calls. That could cause problems between the different sync and async approaches (and streaming wasn't any quicker) so I took it out._ 
 
-## Things that make the json bigger
+## Things that make the cache bigger/slower
 
 If you are using the `String` version and using ASCII characters, then its already at the smallest versions. But below I describe a number of issues that will make the json bigger and provide suggestions to get round most, but not all issues.  
 
 ### Unicode strings - use json `UnsafeRelaxedJsonEscaping` 
 
-If you use Unicode characters, then by default they will be converted by the `System.Text.Json` serializer will turn Unicode characters into a number constant, e.g. "\u05D1"  which takes 6 ASCII characters. But you can tell the json serializer to keep the Unicode characters as a character, which will take up two bytes, e.g. "\u05D1" becomes "ם" (hebrew). You can do this by setting the FileStore cache `JsonSerializerForCacheFile` option to pass through Unicode characters, as shown in the code below
+If you use Unicode characters, then by default they will be converted by the `System.Text.Json` serializer will turn Unicode characters into a number constant, e.g. "\u05D1"  which takes 6 ASCII characters. But you can tell the json serializer to keep the Unicode characters as a character which replace "\u05D1" with the Unicode character "ם" (hebrew) which only takes 2 bytes. You can do this by setting the FileStore cache `JsonSerializerForCacheFile` option to passes through Unicode characters, as shown in the code below
 
 ```c#
 builder.Services.AddDistributedFileStoreCache (options =>
