@@ -6,9 +6,9 @@ Topics:
 
 - [Why is there a maximum size?](#Why-is-there-a-maximum-size)
 - [Things that make the json bigger](#Things-that-make-the-json-bigger)
-   - [Unicode strings - use json `UnsafeRelaxedJsonEscaping`](##Unicode-strings-use-json-UnsafeRelaxedJsonEscaping)
-   - [`Class` version - already has `UnsafeRelaxedJsonEscaping`](#Class-version-already-has-UnsafeRelaxedJsonEscaping)
-   - [ Binary data containing non-character values can be BIG](#Binary-data-containing-non-character-values-can-be-BIG)
+   - [Unicode strings - use json `UnsafeRelaxedJsonEscaping`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#unicode-strings---use-json-unsaferelaxedjsonescaping)
+   - [`Class` version - already has `UnsafeRelaxedJsonEscaping`](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#class-version---already-has-unsaferelaxedjsonescaping)
+   - [ Binary data containing non-character values can be BIG](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#binary-data-containing-non-character-values-can-be-big)
 - [A method to help you set correct cache size](#A-method-to-help-you-set-correct-cache-size)
 
 ## Why is there a maximum size?
