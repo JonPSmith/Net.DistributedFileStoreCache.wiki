@@ -21,7 +21,7 @@ The FileStore cache library has four versions of the code, with the big differen
 | `String` | string | Because the cache entries are stored in a json file a value of string is the this version runs everything |
 | `Class` | string + class | This adds the ability to store complex data by serializing a class. This also has all the `String` version |
 | `Bytes` | byte[] | This provides all the features in the `String` version, but with a value of byte[] |
-| IDistributedCache | byte[] | This takes the `Bytes` version and register it against the `IDistributedCache` interface | 
+| `IDistributedCache` | byte[] | This takes the `Bytes` version and register it against the `IDistributedCache` interface | 
 
 
 
