@@ -23,7 +23,7 @@ These are here for people who are already using distributed caches that implemen
 | Get ALL cache entries | GetAllKeyValues / GetAllKeyValuesAsync(...) |
 | Remove all cache values | ClearAll |
 
-_NOTE: Its worth reading [this section](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-small#binary-data-containing-non-character-values-can-be-big) of the [[Tips on making your cache small]] document to understand that binary data might be bigger that you think._
+_NOTE: Its worth reading [this section](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Tips-on-making-your-cache-fast#binary-data-containing-non-character-values-can-be-big) of the [[Tips on making your cache fast]] document to understand that binary data might be bigger that you think._
 
 ## How to use these versions
 
