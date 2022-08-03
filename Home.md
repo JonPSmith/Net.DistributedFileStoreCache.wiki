@@ -1,4 +1,4 @@
-Welcome to the Net.DistributedFileStoreCache documentation
+## Welcome to the Net.DistributedFileStoreCache documentation
 
 This library provides a .NET distributed cache that has two excellent features
 
