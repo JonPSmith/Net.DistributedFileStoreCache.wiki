@@ -1,4 +1,4 @@
-You know that the bigger the cache is the slower it takes to update the cache. If your is only going to have small number of cache entries and your cache values are small , then you don't need to read this. The default cache size is 10,000 bytes, and that size works with performance test with 1,000 cache values, but wasn't enough for 10,000 cache values. So that that's a good start. 
+You know that the bigger the cache is the slower it takes to update the cache. If your is only going to have small number of cache entries and your cache values are small , then you don't need to read this. The default cache size is 10,000 bytes, and that size worked in my performance test with 1,000 cache values, but wasn't big enough for 10,000 cache values. So that that's a good start. 
 
 But if you use byte[] versions, Unicode characters, or the FileStore `Class` version then its worth skimming this article. 
 
