@@ -1,4 +1,6 @@
-You know that the bigger the FileStore cache is the slower it takes to update its json cache file. If your usages only a small  number of cache entries (say < 500 with key+value less than 50 ASCII chars) then a) the default max size of the cache will be fine, and b) any writes (e.g. `Set`, `Remove`) to the cache will be fairly fast - see [Performance Figures](https://github.com/JonPSmith/Net.DistributedFileStoreCache#performance-figures) in the README file. In that case you don't need to read the rest of this document.
+The document isn't about improving the the read (e.g. Get) of the FileStore cache because its very fast (~25 ns.) at all cache sizes tested (see [performance read tests](https://github.com/JonPSmith/Net.DistributedFileStoreCache#read-times) in the README file). What this page is about improving the performance of the write (e.g. Set, Remove) and making you aware of maximum size of the FileStore cache file and what happens if you go over the maximum size.
+
+However, if your usage of the FileStore cache only contains small a number of cache entries (say < 500 with key+value less than 50 ASCII chars) then a) the default maximum size of the cache will be fine, and b) any writes  to the cache will be fairly fast - see [performance write tests](https://github.com/JonPSmith/Net.DistributedFileStoreCache#write-times) in the README file. In that case you don't need to read the rest of this document.
 
 But if you use  Unicode characters, byte[] versions, or want to get best write performance its worth skimming the topics in this article. 
 
