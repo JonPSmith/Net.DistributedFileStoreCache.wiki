@@ -10,7 +10,7 @@ The next two sections cover these two issues in more detail.
 
 If you have [registered the FileStore cache correctly](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Registering-FileStore-Cache), then when you run in `Debug` mode a json cache file containing the string "Development" will be used which is fine. But if you build/run your application in `Release` then you create a json cache file with the same name as your production system, and that json cache file will, by default, and when you deploy your application production system **WILL OVERWRITE YOUR PRODUCTION json cache file**. This means 
 
-1. You loose the current production cache data is lost
+1. Your current production cache data is lost!
 2. The cache data is replaced by your local cache data
 
 **For these reasons I strongly suggest you set the Production json cache file (and other deployable versions, e.g. Staging) property `Copy to Output Directory` to `Do not copy`**. 
