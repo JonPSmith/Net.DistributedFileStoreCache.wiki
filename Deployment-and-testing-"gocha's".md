@@ -3,7 +3,6 @@ When you are working on an application you often want to: 1) run the application
 1. Running an application that uses a FileStore cache locally works fine in `Debug` mode, but if run in `Release` mode it will create a json cache file which it will a json cache file with the same as your production system which, by default, **WILL OVERWRITE YOUR PRODUCTION** json cache file.
 2. If you need to test code that uses the FileStore cache, then you **MUST** to create a [Stub implementation](https://dotnetcoretutorials.com/2021/06/19/mocks-vs-stubs-vs-fakes-in-unit-testing/) of the FileStore cache.
 
-
 The next two sections cover these two issues in more detail.
 
 ## Run your application that uses FileStore cache locally
@@ -13,7 +12,18 @@ If you have [registered the FileStore cache correctly](https://github.com/JonPSm
 1. Your current production cache data is lost!
 2. The cache data is replaced by your local cache data
 
-**For these reasons I strongly suggest you set the Production json cache file (and other deployable versions, e.g. Staging) property `Copy to Output Directory` to `Do not copy`**. 
+**For these reasons I strongly suggest you set the Production json cache file (and other deployable versions, e.g. Staging) property `Copy to Output Directory` to `Do not copy`**. You can do this either by:
+
+- Via VS's properties of a file.
+- Or by adding the code below to your ASP.NET Core .csproj file
+
+```xml
+  <ItemGroup>
+    <Content Update="DistributedCacheFile.Production.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup> 
+```
 
 _NOTE: The default name of the Production json cache file is `FileStoreCacheFile.Production.json`._
 
