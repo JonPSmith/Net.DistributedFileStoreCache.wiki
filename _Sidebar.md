@@ -10,5 +10,5 @@
 * [[Using String version]]
 * [[Using Class version]]
 * [[Using Bytes versions]]
-
+* [[Deployment and testing "gocha's"]]
 
