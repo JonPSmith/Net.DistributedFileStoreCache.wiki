@@ -1,7 +1,7 @@
 When you are working on an application you often want to: 1) run the application locally and 2) run unit tests locally. This document covers these two needs when you are using the [Net.DistributedFileStoreCache](https://github.com/JonPSmith/Net.DistributedFileStoreCache) library. In summary: 
 
-1. Running an application that uses a FileStore cache locally works fine in `Debug` mode, but if run in `Release` mode it will create a json cache file which it will a json cache file with the same as your production system which, by default, **WILL OVERWRITE YOUR PRODUCTION json cache file**.
-2. If you need to test code that uses the FileStore cache, then you Must to create a [Stub implementation](https://dotnetcoretutorials.com/2021/06/19/mocks-vs-stubs-vs-fakes-in-unit-testing/) of the FileStore cache.
+1. Running an application that uses a FileStore cache locally works fine in `Debug` mode, but if run in `Release` mode it will create a json cache file which it will a json cache file with the same as your production system which, by default, **WILL OVERWRITE YOUR PRODUCTION** json cache file.
+2. If you need to test code that uses the FileStore cache, then you **MUST** to create a [Stub implementation](https://dotnetcoretutorials.com/2021/06/19/mocks-vs-stubs-vs-fakes-in-unit-testing/) of the FileStore cache.
 
 
 The next two sections cover these two issues in more detail.
