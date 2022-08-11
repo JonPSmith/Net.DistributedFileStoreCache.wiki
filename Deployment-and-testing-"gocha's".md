@@ -15,7 +15,7 @@ If you have [registered the FileStore cache correctly](https://github.com/JonPSm
 
 **For these reasons I strongly suggest you set the Production json cache file (and other deployable versions, e.g. Staging) property `Copy to Output Directory` to `Do not copy`**. 
 
-_NOTE: The default name of the Production json cache file is "FileStoreCacheFile.Production.json".
+_NOTE: The default name of the Production json cache file is `FileStoreCacheFile.Production.json`._
 
 
 ## Test your application that uses FileStore cache
