@@ -7,7 +7,7 @@ The code below shows how to register the FileStore cache `String` version in an 
 ```c#
 builder.Services.AddDistributedFileStoreCache (options =>
     {
-        options.WhichInterface = FileStoreCacheVersions.String;
+        options.WhichVersion = FileStoreCacheVersions.String;
     }, builder.Environment);
 ```
 
@@ -28,7 +28,7 @@ If you want to register the FileStore cache in a non-ASP.NET Core application (s
 ```c#
 Services.AddDistributedFileStoreCache (options =>
     {
-        options.WhichInterface = FileStoreCacheVersions.String;
+        options.WhichVersion = FileStoreCacheVersions.String;
         options.SecondPartOfCacheFileName = "Development"
         options.PathToCacheFileDirectory = AppDomain.CurrentDomain.BaseDirectory
     });
