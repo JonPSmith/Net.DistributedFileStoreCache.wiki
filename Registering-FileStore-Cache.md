@@ -19,7 +19,7 @@ The register above will:
 - It will look for an existing json cache file that matches the name / directory. If file isn't found it will create the file (within a file lock) with an empty cache. _NOTE: The FileStore will throw an exception if a json cache file is missing._
 
 WARNING: Read [this section](
-https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Deployment-and-testing-%22gocha's%22#run-your-application-that-uses-filestore-cache-locally) of the `Deployment and testing "gocha's"` documentation about making sure you don't replace an existing `Production` json FileStore file when you deploy your application. 
+https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Deployment-and-testing-"gocha's"#making-sure-your-production-filestore-cache-isnt-overwritten-on-deployment) of the `Deployment and testing "gocha's"` documentation about making sure you don't replace an existing `Production` json FileStore file when you deploy your application. 
 
 ## Registering FileStore Cache with applications without a `IHostEnvironment`
 
