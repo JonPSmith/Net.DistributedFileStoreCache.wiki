@@ -5,7 +5,7 @@ When you are working on an application you often want to: 1) run the application
 
 The next two sections cover these two issues in more detail.
 
-## Run your application that uses FileStore cache locally
+## Making sure your production FileStore cache isn't overwritten on deployment 
 
 If you have [registered the FileStore cache correctly](https://github.com/JonPSmith/Net.DistributedFileStoreCache/wiki/Registering-FileStore-Cache), then when you run in `Debug` mode a json cache file containing the string "Development" will be used which is fine. But if you build/run your application in `Release` then you create a json cache file with the same name as your production system, and that json cache file will, by default, and when you deploy your application production system **WILL OVERWRITE YOUR PRODUCTION json cache file**. This means 
 
