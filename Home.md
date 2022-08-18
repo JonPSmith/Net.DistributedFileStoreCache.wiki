@@ -1,6 +1,8 @@
 ## Welcome to the Net.DistributedFileStoreCache documentation
 
-This library provides a .NET distributed cache that has two excellent features
+This library provides a .NET distributed cache (referred to as _FileStore cache_) that works for applications that have multiple instances of the applications running in the same server, e.g. what Azure calls Scale-Out. The shared resource is a json file and for it to work as a distributed cache all the application's instances must be able to access that file. 
+
+The FileStore cache has two excellent features:
 
 - It can get cache values blistering fast – 
    - It only takes ~25 ns. to Get one entry in a cache containing 10,000 entries.
