@@ -34,6 +34,18 @@ Services.AddDistributedFileStoreCache (options =>
     });
 ```
 
+## Registering FileStore Cache where the applications are run on different servers
+
+If you run your applications on different servers, say when using Microservices or a App farm, then you would need to set the [PathToCacheFileDirectory](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Net.DistributedFileStoreCache/DistributedFileStoreCacheOptions.cs#L86L91) option to a directory that all the applications can access.
+
+```c#
+Services.AddDistributedFileStoreCache (options =>
+    {
+        options.WhichVersion = FileStoreCacheVersions.String;
+        options.PathToCacheFileDirectory = //Some directory that all the apps can access
+    }, builder.Environment);
+```
+
 ## Option's `WhichVersion`: default `String`
 
 This defined what type of FileStore cache service you want to register, as shown in the code at the start of the page. There are four versions and each register an interface.  
