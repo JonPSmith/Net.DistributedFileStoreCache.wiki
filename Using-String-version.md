@@ -79,3 +79,12 @@ The Set/SetAsync has an optional parameter called `options` of type [`Distribute
 
 The `DistributedCacheEntryOptions` has three properties, two to form a absolute expiration time and one to set up what is called a sliding expiration. The FileStore cache library supports the two absolute expiration properties, but doesn't support the SlidingExpiration approach to  expiration (i.e. it throws a `NotImplementedException` if the `SlidingExpiration` isn't null). That's because it would produce a very poor read performance.
 
+Here is an example of adding an expiration time of 5 hours from the point the Set was executed, i.e. five hours later the entry with the cache entry with the key of "test-timeout" will return null. 
+
+```c#
+_fsCache.Set("test-timeout", "my data", 
+   new DistributedCacheEntryOptions
+      { 
+          AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(5)
+      });
+```
