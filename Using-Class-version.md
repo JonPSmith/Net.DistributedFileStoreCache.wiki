@@ -7,7 +7,8 @@ The `Class` FileStore cache extra methods for saving / reading are:
 | Type | Method names |
 | --- | ---- |
 | Read a class cache entry | GetClass<T>(string key) / GetClassAsync<T>(string key) |
-| Create/Update a class cache entry | SetClass<T>(string key, T value,...) / SetClassAsync<T>(string key, T value,...)
+| Set a class cache entry | SetClass<T>(string key, T value,...) / SetClassAsync<T>(string key, T value,...)
+| Set many class cache entries | SetManyClass<T>(List<KeyValuePair<string, T>> manyEntries...) <br> SetManyClassAsync<T>(List<KeyValuePair<string, T>> manyEntries...) |
 | Get class from string | GetClassFromString<T>(string? jsonString)
 
 **The important thing to understand that the cache does not hold the class type in the cache. It is up to you to use the same <T> type on the `GetClass` as you used in the `SetClass` method. If you get this wrong you won't get an exception, but the properties that don't match aren't filled in.** 
@@ -50,9 +51,6 @@ public HomeController(IDistributedOptionsCacheString fsCache)
 ```
 
 
-
-
-
 ### SetClass example
 
 ```c#
@@ -65,6 +63,15 @@ This would set the string on the cache with key "test" would look like this in t
 "{\"MyInt\":1,\"MyString\":\"Hello\"}"
 ```
 
+### SetMany example
+
+```c#
+_fsCache.SetManyClass(new List<KeyValuePair<string, JsonClass1>>
+{
+    new("test1", new JsonClass1 { MyInt = 1, MyString = "Hello" }),
+    new("test2", new JsonClass1 { MyInt = 2, MyString = "Goodbye" })
+});
+```
 
 ### GetClass example
 
