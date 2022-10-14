@@ -22,8 +22,12 @@ _NOTE: That the `String` FileStore cache version doesn't contain the Refresh / R
 
 | Type | Method names |
 | --- | ---- |
+| Set many entries in one go | SetMany(List<KeyValuePair<string, string>> manyEntries...) <br> SetManyAsync(List<KeyValuePair<string, string>> manyEntries,...) |
 | Get ALL cache entries | GetAllKeyValues / GetAllKeyValuesAsync(...) |
-| Remove all cache values | ClearAll |
+| Clear all the cache values | ClearAll |
+| Clear all, then add entries | ClearAll(List<KeyValuePair<string, string>> manyEntries...) |
+
+_NOTE: The `SetMany` / `SetManyAsync` methods can add multiple entries almost as quickly as a single `Set` / `SetAsync`. So, if you have multiple entries to add, then use the SetMany / SetManyAsync methods for better performance._
 
 ## Example of using the FileStore cache `String` version 
 
