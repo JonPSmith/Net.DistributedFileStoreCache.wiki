@@ -4,7 +4,7 @@ However, if your usage of the FileStore cache only contains small a number of ca
 
 But if you use  Unicode characters, byte[] versions, or want to get best write performance its worth skimming the topics in this article. 
 
-_NOTE: The [DistributedFileStoreCacheOptions](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Net.DistributedFileStoreCache/DistributedFileStoreCacheOptions.cs) contains all the options, each with detailed comments. This class is a good place to learn how you can configure the FileStore cache._ 
+**NOTE: The [DistributedFileStoreCacheOptions](https://github.com/JonPSmith/Net.DistributedFileStoreCache/blob/main/Net.DistributedFileStoreCache/DistributedFileStoreCacheOptions.cs) class contains all the options, each with detailed comments. This class is a good place to learn how you can configure the FileStore cache.** 
 
 Topics:
 
